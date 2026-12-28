@@ -1,0 +1,24 @@
+# Inherits from the base config and disables parts of the HybridSpeechEncoder
+# NOTE: To use this, the HybridEncoderConfig dataclass and the encoder's
+# forward pass must be updated to include boolean flags like `use_mel`,
+# `use_hubert`, and `use_wav2vec`.
+
+# Example of what the modified HybridEncoderConfig could look like:
+# @dataclass
+# class HybridEncoderConfig:
+#     use_mel: bool = True
+#     use_hubert: bool = True
+#     use_wav2vec: bool = True
+#     ...
+
+# For this ablation, we only use HuBERT.
+# This assumes you have a base_config.yaml. For a standalone file, copy all
+# base settings here and then add the model-specific overrides.
+
+model:
+  hybrid_encoder:
+    use_mel: false
+    use_hubert: true # Keep only HuBERT
+    use_wav2vec: false
+
+# All other settings (training, data, etc.) are inherited from the base config.

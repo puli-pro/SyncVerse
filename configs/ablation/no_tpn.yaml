@@ -1,0 +1,20 @@
+# Inherits from the base config and disables the Enhanced TPN module.
+# NOTE: To use this, the TemporalConfig dataclass must be updated with a
+# `use_tpn: bool` flag, and the FlexiSyncNet forward pass must check this
+# flag before applying the TPN module.
+
+# Example of modification in FlexiSyncNet forward pass:
+# ...
+# fused_features = self.cross_modal_attention(...)
+# if self.config.temporal.use_tpn:
+#     temporal_features = self.enhanced_tpn(fused_features)
+# else:
+#     temporal_features = fused_features # Skip the TPN
+# refined_features = self.recurrent_transformer(temporal_features)
+# ...
+
+model:
+  temporal:
+    use_tpn: false
+
+# All other settings are inherited.

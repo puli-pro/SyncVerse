@@ -1,0 +1,22 @@
+name: syncverse
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch=2.1.0
+  - torchvision=0.16.0
+  - torchaudio=2.1.0
+  - pytorch-cuda=12.1
+  - numpy=1.26
+  - opencv=4.8
+  - dlib=19.24
+  - scipy=1.11
+  - soundfile=0.12
+  - transformers=4.35
+  - tqdm=4.66
+  - tensorboard=2.15
+  - pip:
+    - huggingface-hub==0.18.0

@@ -1,0 +1,37 @@
+# SyncVerse - Base Configuration
+# This YAML file should be created based on the dataclasses in syncverse/training/config.py
+
+# System settings
+device: "cuda"
+seed: 42
+
+# Training loop settings
+epochs: 200
+gradient_clip_val: 1.0
+use_mixed_precision: true
+early_stopping_patience: 15
+run_name: "syncverse_lrs2_run_01"
+
+# Logging and saving directories
+log_dir: "/kaggle/working/logs/"
+checkpoint_dir: "/kaggle/working/checkpoints/"
+log_interval: 100 # Log metrics every 100 batches
+
+# Data loading settings
+data:
+  data_root: "/kaggle/input/wav2lippreprocessed/wav2lip-preprocessed"
+  batch_size: 16
+  num_workers: 2 # Kaggle typically has 2-4 available workers
+
+# Optimizer and scheduler settings
+optimizer:
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  scheduler_type: "cosine" # 'cosine' or 'plateau'
+  t_max: 200 # For cosine scheduler, should match epochs
+  eta_min: 0.000001
+  plateau_factor: 0.5
+  plateau_patience: 5
+
+# Checkpoint resuming
+resume_from_checkpoint: null # Set to path like "/kaggle/working/checkpoints/checkpoint.pth" to resume

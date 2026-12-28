@@ -1,0 +1,40 @@
+# ======================================================
+# SyncVerse: End-to-End Command Execution Flow
+# ======================================================
+
+# 1. SETUP: Clone the repo and set up the environment (only needs to be done once)
+git clone https://github.com/your-username/SyncVerse.git
+cd SyncVerse
+bash setup.sh
+
+# 2. ACTIVATE: Activate the virtual environment for every new terminal session
+source venv/bin/activate
+
+# 3. DATASET PREP: Download and place the dataset as per docs/DATASET_PREP.md
+# (Manual step using Kaggle API or web download)
+
+# 4. CONFIGURE: Create a base config file `configs/base_config.yaml` from the
+# dataclasses in `syncverse/training/config.py`. Update the `data_root` path.
+
+# 5. TRAIN: Run the main training script
+# This will save checkpoints in `checkpoints/` and logs in `logs/`
+echo "Starting training..."
+python -m syncverse.training.train --config_path configs/base_config.yaml
+
+# 6. EVALUATE: Once training is complete, run evaluation on the best model
+echo "Running evaluation..."
+python -m syncverse.evaluation.run_eval \
+    --checkpoint_path checkpoints/best_model.pth \
+    --data_root /path/to/your/dataset/wav2lip_preprocessed
+
+# 7. ABLATION (Optional): Run an ablation study using a modified config
+echo "Running an ablation study..."
+python -m syncverse.training.train --config_path configs/ablation/no_tpn.yaml
+
+# 8. DEMO/INFERENCE: Generate a video using a trained model
+echo "Generating a demo video..."
+python scripts/demo.py \
+    --checkpoint_path checkpoints/best_model.pth \
+    --input_audio /path/to/your/audio.wav \
+    --input_video /path/to/your/video.mp4 \
+    --output_path results/final_output.mp4
